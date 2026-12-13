@@ -2,7 +2,7 @@
 
 `@anankejs/compiler` and `@anankejs/runtime` always have the same version, and belong together. Before 1.0, any version can change the language, the generated code and the runtime; what to do about it is listed here.
 
-## 0.1.0-alpha.0 (not published yet)
+## 0.1.0-alpha.0 (2026-12-13)
 
 The first version, to try Ananke out. Not for production: see "What Ananke cannot know" and the reliability limits in `docs/spec.md`.
 

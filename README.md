@@ -22,16 +22,15 @@
 Ananke is a small declaration language for multi-tenant SaaS backends. You declare entities, policies and endpoints in `.ananke` files; business logic stays in TypeScript handlers. The compiler, `anankec`, generates the backend around them (Hono + Drizzle + zod) and rejects missing tenant isolation and missing authorization checks at compile time.
 
 > [!NOTE]
-> Ananke is an alpha, not ready for production. The packages `@anankejs/compiler` and `@anankejs/runtime` are not on npm yet, so new projects link to your local checkout. Keep it in place while you use them.
+> Ananke is an alpha, not ready for production. Any version can change the language and the generated code; the [changelog](CHANGELOG.md) says what to do about it.
 
 ## Quickstart
 
-Start at the root of this checkout with Node.js 22.18+ and pnpm installed. These commands create a notes API in a sibling directory. The app includes two endpoints, a tenant-scoped database and a test suite.
+You need Node.js 22.18+ and pnpm. These commands create a notes API in a new directory, with two endpoints, a tenant-scoped database and a test suite. You do not need a checkout of this repository.
 
 ```sh
-pnpm install
-pnpm exec anankec init ../my-notes
-cd ../my-notes
+pnpm dlx @anankejs/compiler@alpha init my-notes
+cd my-notes
 pnpm install
 pnpm verify
 pnpm dev
@@ -39,7 +38,7 @@ pnpm dev
 
 The dev server runs in memory and prints a token for each role. Use one as a bearer token at `http://127.0.0.1:3000` to try `POST /notes` with `{"text":"First note"}`, then `GET /notes` to read it back. Stop the server with Ctrl+C before continuing.
 
-For a larger example, run `pnpm verify` and `pnpm dev` from [examples/invoicing](examples/invoicing) in the checkout. It covers customers, invoices, payments and receipts across three modules, with amounts in EUR, GBP and USD.
+For a larger example, clone this repository, run `pnpm install` in its root, and then `pnpm verify` and `pnpm dev` in [examples/invoicing](examples/invoicing). It covers customers, invoices, payments and receipts across three modules, with amounts in EUR, GBP and USD.
 
 ## A taste of Ananke
 
@@ -164,7 +163,7 @@ pnpm install
 pnpm verify   # type-check, lint and test
 ```
 
-The packages run straight from their TypeScript source here. They are only built when they are packed; `pnpm test:packages` installs the result in a directory outside the repository and tries it.
+The packages run straight from their TypeScript source here. They are only built when they are packed; `pnpm test:packages` installs the result in a directory outside the repository and tries it. A project that you create with `pnpm exec anankec init <path>` from this checkout links to its packages, so that you can try your changes.
 
 ```text
 packages/compiler   anankec: parser, checks and code generation
