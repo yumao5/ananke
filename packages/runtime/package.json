@@ -3,6 +3,12 @@
   "version": "0.1.0-alpha.0",
   "description": "Runtime library for the code that anankec generates",
   "license": "MIT",
+  "homepage": "https://github.com/yumao5/ananke#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yumao5/ananke.git",
+    "directory": "packages/runtime"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.18"

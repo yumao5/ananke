@@ -7,7 +7,7 @@
 Needs Node.js 22.18 or later, and pnpm.
 
 ```sh
-pnpm --config.minimum-release-age=0 dlx @anankejs/compiler@alpha init my-notes
+pnpm dlx @anankejs/compiler@alpha init my-notes
 cd my-notes
 pnpm install
 pnpm verify
@@ -15,5 +15,7 @@ pnpm dev
 ```
 
 The new project has a small notes API with tests. In it, `pnpm exec anankec docs --agent` prints the manual, and `pnpm exec anankec docs` lists the recipes. The generated code uses `@anankejs/runtime`, always in the same version.
+
+[Documentation and source](https://github.com/yumao5/ananke)
 
 License: MIT
