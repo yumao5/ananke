@@ -1,0 +1,9 @@
+# Every kind of list, and a module that owns the built-in User.
+modules:
+  orders:
+    owns: [Order, Shipment, User]
+    consumes: [Category]
+    publishes: [Ping, OrderClosed]
+    subscribes: [Ping, OrderClosed]
+  stock-keeping:
+    owns: [Category] # global

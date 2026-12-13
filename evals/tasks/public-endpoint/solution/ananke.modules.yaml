@@ -1,0 +1,12 @@
+modules:
+  customers:
+    owns: [Customer]
+  billing:
+    owns: [Invoice, Payment]
+    consumes: [Customer]
+    publishes: [InvoicePaid]
+  notification:
+    consumes: [Invoice, Customer]
+    subscribes: [InvoicePaid]
+  plans:
+    owns: [Plan]

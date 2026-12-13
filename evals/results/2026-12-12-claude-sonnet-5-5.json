@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-12",
+  "model": "claude-sonnet-5-5",
+  "summary": {
+    "tasks": 8,
+    "passedShare": 1,
+    "firstCheckShare": 1,
+    "averageRounds": 1,
+    "averageTokens": 133731
+  },
+  "outcomes": [
+    {
+      "task": "add-endpoint",
+      "passed": true,
+      "rounds": 1,
+      "firstCheckPassed": true,
+      "tokens": 114507,
+      "costUsd": 0.08258660000000001,
+      "seconds": 32,
+      "failures": []
+    },
+    {
+      "task": "transaction",
+      "passed": true,
+      "rounds": 1,
+      "firstCheckPassed": true,
+      "tokens": 117144,
+      "costUsd": 0.093527,
+      "seconds": 35,
+      "failures": []
+    },
+    {
+      "task": "event-listener",
+      "passed": true,
+      "rounds": 1,
+      "firstCheckPassed": true,
+      "tokens": 87597,
+      "costUsd": 0.0838701,
+      "seconds": 35,
+      "failures": []
+    },
+    {
+      "task": "public-endpoint",
+      "passed": true,
+      "rounds": 1,
+      "firstCheckPassed": true,
+      "tokens": 130795,
+      "costUsd": 0.0816244,
+      "seconds": 37,
+      "failures": []
+    },
+    {
+      "task": "new-module",
+      "passed": true,
+      "rounds": 1,
+      "firstCheckPassed": true,
+      "tokens": 190414,
+      "costUsd": 0.1394612,
+      "seconds": 53,
+      "failures": []
+    },
+    {
+      "task": "fix-error",
+      "passed": true,
+      "rounds": 1,
+      "firstCheckPassed": true,
+      "tokens": 160262,
+      "costUsd": 0.1051792,
+      "seconds": 43,
+      "failures": []
+    },
+    {
+      "task": "cross-module-read",
+      "passed": true,
+      "rounds": 1,
+      "firstCheckPassed": true,
+      "tokens": 107985,
+      "costUsd": 0.1005086,
+      "seconds": 57,
+      "failures": []
+    },
+    {
+      "task": "add-authorization",
+      "passed": true,
+      "rounds": 1,
+      "firstCheckPassed": true,
+      "tokens": 161146,
+      "costUsd": 0.10465829999999998,
+      "seconds": 69,
+      "failures": []
+    }
+  ]
+}

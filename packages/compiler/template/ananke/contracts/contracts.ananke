@@ -1,0 +1,6 @@
+// What the modules share. After a change, run `anankec contract accept`.
+roles { Owner Member }
+
+entity Note tenant_scoped {
+  text: Text
+}

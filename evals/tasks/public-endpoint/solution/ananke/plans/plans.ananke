@@ -1,0 +1,4 @@
+endpoint list_plans GET /plans
+  public
+  output List<Plan>
+  uses db

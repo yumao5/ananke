@@ -1,0 +1,15 @@
+policy can_manage_projects = user.role in [Owner, Admin]
+
+endpoint create_project POST /projects
+  policy can_manage_projects
+  input { name: String, customer: Id<Customer> }
+  output Project
+  errors NotFound
+  uses db
+
+endpoint close_project POST /projects/:id/close
+  policy can_manage_projects
+  input { id: Id<Project> }
+  output Project
+  errors NotFound | AlreadyClosed
+  uses db

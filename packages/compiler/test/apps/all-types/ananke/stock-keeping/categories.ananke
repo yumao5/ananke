@@ -1,0 +1,13 @@
+// In a module whose name is not an identifier.
+endpoint add_category POST /categories
+  policy is_member
+  input { code: String, parent: Option<Id<Category>> }
+  output Category
+  errors Duplicate
+  uses db
+
+endpoint list_categories GET /categories
+  public
+  input { code: Option<String> }
+  output List<Category>
+  uses db

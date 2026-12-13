@@ -1,0 +1,69 @@
+{
+  "name": "@anankejs/runtime",
+  "version": "0.1.0-alpha.0",
+  "description": "Runtime library for the code that anankec generates",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepack": "node ../../scripts/build-package.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./testing": "./src/testing.ts",
+    "./dev": "./src/dev.ts"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
+  },
+  "peerDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.2",
+    "zod": "4.6.7"
+  },
+  "peerDependenciesMeta": {
+    "@electric-sql/pglite": {
+      "optional": true
+    },
+    "drizzle-kit": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./server": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.js"
+      },
+      "./testing": {
+        "types": "./dist/testing.d.ts",
+        "default": "./dist/testing.js"
+      },
+      "./dev": {
+        "types": "./dist/dev.d.ts",
+        "default": "./dist/dev.js"
+      }
+    }
+  }
+}

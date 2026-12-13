@@ -1,0 +1,12 @@
+policy is_member = user.role in [Owner, Member]
+
+endpoint add_note POST /notes
+  policy is_member
+  input { text: Text }
+  output Note
+  uses db
+
+endpoint list_notes GET /notes
+  policy is_member
+  output List<Note>
+  uses db

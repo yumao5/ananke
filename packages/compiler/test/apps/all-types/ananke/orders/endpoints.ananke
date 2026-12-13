@@ -1,0 +1,44 @@
+policy is_member = user.role in [Owner, Member]
+
+endpoint search_orders POST /orders/search
+  policy is_member
+  input { text: Option<String>, states: List<Open | Closed>, ids: List<Id<Order>> }
+  output List<Order>
+
+endpoint me GET /me
+  policy is_member
+  output Option<User>
+
+// A fixed path after one with a parameter, every kind of value in a query string, and no effects.
+policy is_nobody = (user.role == Owner and not user.role in [Owner, Member]) or user.role == Member
+
+endpoint get_order GET /orders/:id
+  policy is_nobody
+  input { id: Id<Order> }
+  output Option<Order>
+  uses db
+
+endpoint count_orders GET /orders/count
+  policy is_member
+  input {
+    at_least: Int, weight: Decimal, urgent: Bool, after: Timestamp, day: Date, contact: Email,
+    total: Money, details: Json, state: Open | Closed, tags: List<String>, category: Id<Category>,
+    approved_by: Option<Id<User>>, title: Option<String>
+  }
+  output Int
+  uses http, clock
+  emits Ping, OrderClosed
+
+endpoint rename_tag DELETE /tags/:position/:name
+  policy is_member
+  input { position: Int, name: String }
+  output String
+  emits Ping
+
+endpoint ping PUT /ping
+  public
+  input { category: Option<Id<Category>>, text: Text }
+  output Bool
+
+listener on_order_closed on OrderClosed
+listener on_ping on Ping uses db, http

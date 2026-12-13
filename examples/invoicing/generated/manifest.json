@@ -1,0 +1,26 @@
+{
+  "files": {
+    "ananke/billing/MODULE.md": "sha256-bd9acc54a3737b9540b1c97ecfc6460cbb52aa15d8bf4ea23c257ca1feec1cde",
+    "ananke/customers/MODULE.md": "sha256-e433c7adadb093932fb0edb4a38c1eb24c911ba82564c2410d38afac3034d03b",
+    "ananke/notification/MODULE.md": "sha256-50ee3a40d2fa2307197f0db883f1d5e15de25ef8e9f8d20747abea12f64c7b2e",
+    "generated/client.ts": "sha256-d7afc2f6bd1c2940ddf283c2cf6ebaf99a66ffcceda52fb674f1f1be4c236e8b",
+    "generated/context.ts": "sha256-bd7297cede23cd980a6ba5db35a261b0e06bb260271c5f63dcefe204208bf800",
+    "generated/drizzle.config.ts": "sha256-91e9395b579724adef4554287de551f9a5ea28651b01ea6419225c3ccd1cbbe2",
+    "generated/events.ts": "sha256-67d053b5e25f55dd67de215e90e0cf818ca4782f8622fb12eb43d4060ae940d7",
+    "generated/modules.ts": "sha256-3b58c95fc720a080caaf92f99a30e9fedcb016802fb58bd9142b125e00077199",
+    "generated/openapi.json": "sha256-fc29712762e1cb8660e39862c903d7db25e0b2f1e46d3e6b4942b9f9a24d4357",
+    "generated/policies.ts": "sha256-5eb18de197ba31bfd5fef6d45108ab24371b247fb106bc7ad588720879b258ae",
+    "generated/routes.ts": "sha256-601a368ee63a63c96d82ae658138e26ddf4c7e42d55c68b055b1c50b9873da5f",
+    "generated/schema.ts": "sha256-f999c8ff3c5ee5d1e00f5a8a471a5d220eb28e6133dbcb7ef02c73a5872cb4a2",
+    "generated/testing.ts": "sha256-28e024f1d2b9e2284a7a1890f6605b2c4b2ce9c18f5dc9c511cdbefaa527277e",
+    "generated/tests/create_customer.security.test.ts": "sha256-e582fc33394a45f2258ae0a018163aeb386622af772c9377d6cf7aa59e32c07a",
+    "generated/tests/create_invoice.security.test.ts": "sha256-f99e68226162ec9e535f2aa4e78fce209d249183cc3b17cd2f0a82486bcc9817",
+    "generated/tests/get_customer.security.test.ts": "sha256-9223b151aafad96fcb0207ea9b13840a27a02f491054a28f10545659c3fffbcf",
+    "generated/tests/list_customers.security.test.ts": "sha256-f5f7b9dd828bcae4680a2e8c43715bd73a0fee8157110fa83c5629594be70394",
+    "generated/tests/list_invoices.security.test.ts": "sha256-e3b3319e386f26c5a03c30650ae581735398af97bf86755cbee3b0352fdb350e",
+    "generated/tests/record_payment.security.test.ts": "sha256-e31f0d0606c36ff1c65d5fcf076acbfd4e3244527cbdb1407837d4dc033c55c7",
+    "generated/tests/send_invoice.security.test.ts": "sha256-50c220613e10bb81887c34511db788a8358efffaf14e3543e09ee4452fef1b64",
+    "generated/tests/send_receipt.security.test.ts": "sha256-d465578f1151f1362bd41ad54cecf4c4963ef0928f70478058b6166ec709b66a",
+    "generated/types.ts": "sha256-c00cb618be7b00a111f20acf5fd3951693a4b7ade7052b64114692a456fd202d"
+  }
+}

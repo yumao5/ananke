@@ -1,0 +1,28 @@
+roles { Owner Admin Member }
+
+entity Customer tenant_scoped {
+  name: String
+  email: Email @unique
+}
+
+entity Invoice tenant_scoped {
+  customer: Id<Customer> @index
+  amount: Money
+  due_on: Date
+  status: Draft | Sent | Paid @default(Draft)
+  note: Option<Text>
+}
+
+// An invoice can be paid in parts.
+entity Payment tenant_scoped {
+  invoice: Id<Invoice> @index
+  amount: Money
+}
+
+// The payments cover the whole amount.
+event InvoicePaid { invoice: Id<Invoice> }
+
+entity Plan global {
+  code: String @unique
+  monthly_price: Money
+}

@@ -1,0 +1,46 @@
+roles { Owner Admin Member }
+
+entity Customer tenant_scoped {
+  name: String
+  email: Email @unique
+}
+
+entity Invoice tenant_scoped {
+  customer: Id<Customer> @index
+  amount: Money
+  status: Draft | Sent | Paid @default(Draft)
+  note: Option<Text>
+}
+
+entity Plan global {
+  code: String @unique
+  monthly_price: Money
+}
+
+event InvoicePaid { invoice: Id<Invoice>, amount: Money }
+
+policy can_manage_invoices = user.role in [Owner, Admin]
+policy is_member = user.role in [Owner, Admin, Member]
+
+endpoint send_invoice POST /invoices/:id/send
+  policy can_manage_invoices
+  input { id: Id<Invoice> }
+  output Invoice
+  errors NotFound | AlreadySent
+  uses db, email
+
+endpoint list_plans GET /plans
+  public
+  output List<Plan>
+  uses db
+
+endpoint mark_paid POST /invoices/:id/paid
+  policy can_manage_invoices
+  input { id: Id<Invoice> }
+  output Invoice
+  errors NotFound
+  uses db
+  emits InvoicePaid
+
+listener notify_on_paid on InvoicePaid
+  uses db, email

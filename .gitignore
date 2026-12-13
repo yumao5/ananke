@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.DS_Store
+# Projects that the tests create.
+/packages/compiler/.tmp/
+# Copies that scripts/build-package.ts makes for the published compiler.
+/packages/compiler/ANANKE.md
+/packages/compiler/docs/
+/packages/*/LICENSE
+# Notes of the maintainer.
+/AGENTS.md
+/CLAUDE.md
+/PLAN.md
+/docs/decisions.md
+/docs/releasing.md
+/memory/

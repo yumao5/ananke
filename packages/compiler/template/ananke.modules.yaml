@@ -1,0 +1,4 @@
+# Which module owns an entity and may change its rows. Other modules list it in `consumes`.
+modules:
+  notes:
+    owns: [Note]

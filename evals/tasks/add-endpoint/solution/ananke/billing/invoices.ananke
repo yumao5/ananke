@@ -1,0 +1,38 @@
+policy can_manage_invoices = user.role in [Owner, Admin]
+policy can_read_invoices = user.role in [Owner, Admin, Member]
+
+endpoint create_invoice POST /invoices
+  policy can_manage_invoices
+  input { customer: Id<Customer>, amount: Money, due_on: Date, note: Option<Text> }
+  output Invoice
+  errors NotFound | InvalidAmount
+  uses db
+
+endpoint list_invoices GET /invoices
+  policy can_read_invoices
+  input { status: Option<Draft | Sent | Paid>, limit: Option<Int>, offset: Option<Int> }
+  output List<Invoice>
+  uses db
+
+endpoint send_invoice POST /invoices/:id/send
+  policy can_manage_invoices
+  input { id: Id<Invoice> }
+  output Invoice
+  errors NotFound | AlreadySent
+  uses db, email
+
+// Saves the payment and, when nothing is left to pay, marks the invoice as paid.
+endpoint record_payment POST /invoices/:id/payments
+  policy can_manage_invoices
+  input { id: Id<Invoice>, amount: Money }
+  output Invoice
+  errors NotFound | NotPayable | InvalidAmount
+  uses db
+  emits InvoicePaid
+
+endpoint get_invoice GET /invoices/:id
+  policy can_read_invoices
+  input { id: Id<Invoice> }
+  output Invoice
+  errors NotFound
+  uses db

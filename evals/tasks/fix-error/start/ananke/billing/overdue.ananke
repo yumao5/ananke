@@ -1,0 +1,5 @@
+// Sent invoices whose due date has passed.
+endpoint list_overdue GET /invoices/overdue
+  public
+  output List<Invoise>
+  uses db, clok

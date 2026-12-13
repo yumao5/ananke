@@ -1,0 +1,1 @@
+Sending an invoice is a legal act. From now on only Owners may call `send_invoice`; Admins may not. Nothing else changes: Admins can still create invoices and record payments. Update the tests that no longer fit.

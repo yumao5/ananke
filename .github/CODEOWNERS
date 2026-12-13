@@ -1,0 +1,5 @@
+# Paths that only humans may approve.
+/.github/                      @yumao5
+**/ananke/contracts/           @yumao5
+**/ananke.lock                 @yumao5
+**/generated/tests/            @yumao5

@@ -1,0 +1,763 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`full example > parses to the snapshot 1`] = `
+[
+  {
+    "kind": "roles",
+    "pos": {
+      "col": 1,
+      "line": 1,
+    },
+    "roles": [
+      {
+        "pos": {
+          "col": 9,
+          "line": 1,
+        },
+        "text": "Owner",
+      },
+      {
+        "pos": {
+          "col": 15,
+          "line": 1,
+        },
+        "text": "Admin",
+      },
+      {
+        "pos": {
+          "col": 21,
+          "line": 1,
+        },
+        "text": "Member",
+      },
+    ],
+  },
+  {
+    "fields": [
+      {
+        "attributes": [],
+        "name": {
+          "pos": {
+            "col": 3,
+            "line": 4,
+          },
+          "text": "name",
+        },
+        "type": {
+          "arg": null,
+          "kind": "ref",
+          "name": "String",
+          "pos": {
+            "col": 9,
+            "line": 4,
+          },
+        },
+      },
+      {
+        "attributes": [
+          {
+            "kind": "unique",
+            "pos": {
+              "col": 16,
+              "line": 5,
+            },
+          },
+        ],
+        "name": {
+          "pos": {
+            "col": 3,
+            "line": 5,
+          },
+          "text": "email",
+        },
+        "type": {
+          "arg": null,
+          "kind": "ref",
+          "name": "Email",
+          "pos": {
+            "col": 10,
+            "line": 5,
+          },
+        },
+      },
+    ],
+    "kind": "entity",
+    "name": {
+      "pos": {
+        "col": 8,
+        "line": 3,
+      },
+      "text": "Customer",
+    },
+    "pos": {
+      "col": 1,
+      "line": 3,
+    },
+    "scope": "tenant_scoped",
+  },
+  {
+    "fields": [
+      {
+        "attributes": [
+          {
+            "kind": "index",
+            "pos": {
+              "col": 26,
+              "line": 9,
+            },
+          },
+        ],
+        "name": {
+          "pos": {
+            "col": 3,
+            "line": 9,
+          },
+          "text": "customer",
+        },
+        "type": {
+          "arg": {
+            "arg": null,
+            "kind": "ref",
+            "name": "Customer",
+            "pos": {
+              "col": 16,
+              "line": 9,
+            },
+          },
+          "kind": "ref",
+          "name": "Id",
+          "pos": {
+            "col": 13,
+            "line": 9,
+          },
+        },
+      },
+      {
+        "attributes": [],
+        "name": {
+          "pos": {
+            "col": 3,
+            "line": 10,
+          },
+          "text": "amount",
+        },
+        "type": {
+          "arg": null,
+          "kind": "ref",
+          "name": "Money",
+          "pos": {
+            "col": 11,
+            "line": 10,
+          },
+        },
+      },
+      {
+        "attributes": [
+          {
+            "kind": "default",
+            "pos": {
+              "col": 31,
+              "line": 11,
+            },
+            "value": {
+              "kind": "tag",
+              "name": "Draft",
+              "pos": {
+                "col": 40,
+                "line": 11,
+              },
+            },
+          },
+        ],
+        "name": {
+          "pos": {
+            "col": 3,
+            "line": 11,
+          },
+          "text": "status",
+        },
+        "type": {
+          "kind": "union",
+          "pos": {
+            "col": 11,
+            "line": 11,
+          },
+          "tags": [
+            {
+              "pos": {
+                "col": 11,
+                "line": 11,
+              },
+              "text": "Draft",
+            },
+            {
+              "pos": {
+                "col": 19,
+                "line": 11,
+              },
+              "text": "Sent",
+            },
+            {
+              "pos": {
+                "col": 26,
+                "line": 11,
+              },
+              "text": "Paid",
+            },
+          ],
+        },
+      },
+      {
+        "attributes": [],
+        "name": {
+          "pos": {
+            "col": 3,
+            "line": 12,
+          },
+          "text": "note",
+        },
+        "type": {
+          "arg": {
+            "arg": null,
+            "kind": "ref",
+            "name": "Text",
+            "pos": {
+              "col": 16,
+              "line": 12,
+            },
+          },
+          "kind": "ref",
+          "name": "Option",
+          "pos": {
+            "col": 9,
+            "line": 12,
+          },
+        },
+      },
+    ],
+    "kind": "entity",
+    "name": {
+      "pos": {
+        "col": 8,
+        "line": 8,
+      },
+      "text": "Invoice",
+    },
+    "pos": {
+      "col": 1,
+      "line": 8,
+    },
+    "scope": "tenant_scoped",
+  },
+  {
+    "fields": [
+      {
+        "attributes": [
+          {
+            "kind": "unique",
+            "pos": {
+              "col": 16,
+              "line": 16,
+            },
+          },
+        ],
+        "name": {
+          "pos": {
+            "col": 3,
+            "line": 16,
+          },
+          "text": "code",
+        },
+        "type": {
+          "arg": null,
+          "kind": "ref",
+          "name": "String",
+          "pos": {
+            "col": 9,
+            "line": 16,
+          },
+        },
+      },
+      {
+        "attributes": [],
+        "name": {
+          "pos": {
+            "col": 3,
+            "line": 17,
+          },
+          "text": "monthly_price",
+        },
+        "type": {
+          "arg": null,
+          "kind": "ref",
+          "name": "Money",
+          "pos": {
+            "col": 18,
+            "line": 17,
+          },
+        },
+      },
+    ],
+    "kind": "entity",
+    "name": {
+      "pos": {
+        "col": 8,
+        "line": 15,
+      },
+      "text": "Plan",
+    },
+    "pos": {
+      "col": 1,
+      "line": 15,
+    },
+    "scope": "global",
+  },
+  {
+    "fields": [
+      {
+        "name": {
+          "pos": {
+            "col": 21,
+            "line": 20,
+          },
+          "text": "invoice",
+        },
+        "type": {
+          "arg": {
+            "arg": null,
+            "kind": "ref",
+            "name": "Invoice",
+            "pos": {
+              "col": 33,
+              "line": 20,
+            },
+          },
+          "kind": "ref",
+          "name": "Id",
+          "pos": {
+            "col": 30,
+            "line": 20,
+          },
+        },
+      },
+      {
+        "name": {
+          "pos": {
+            "col": 43,
+            "line": 20,
+          },
+          "text": "amount",
+        },
+        "type": {
+          "arg": null,
+          "kind": "ref",
+          "name": "Money",
+          "pos": {
+            "col": 51,
+            "line": 20,
+          },
+        },
+      },
+    ],
+    "kind": "event",
+    "name": {
+      "pos": {
+        "col": 7,
+        "line": 20,
+      },
+      "text": "InvoicePaid",
+    },
+    "pos": {
+      "col": 1,
+      "line": 20,
+    },
+  },
+  {
+    "expr": {
+      "kind": "role_in",
+      "pos": {
+        "col": 30,
+        "line": 22,
+      },
+      "roles": [
+        {
+          "pos": {
+            "col": 44,
+            "line": 22,
+          },
+          "text": "Owner",
+        },
+        {
+          "pos": {
+            "col": 51,
+            "line": 22,
+          },
+          "text": "Admin",
+        },
+      ],
+    },
+    "kind": "policy",
+    "name": {
+      "pos": {
+        "col": 8,
+        "line": 22,
+      },
+      "text": "can_manage_invoices",
+    },
+    "pos": {
+      "col": 1,
+      "line": 22,
+    },
+  },
+  {
+    "expr": {
+      "kind": "role_in",
+      "pos": {
+        "col": 20,
+        "line": 23,
+      },
+      "roles": [
+        {
+          "pos": {
+            "col": 34,
+            "line": 23,
+          },
+          "text": "Owner",
+        },
+        {
+          "pos": {
+            "col": 41,
+            "line": 23,
+          },
+          "text": "Admin",
+        },
+        {
+          "pos": {
+            "col": 48,
+            "line": 23,
+          },
+          "text": "Member",
+        },
+      ],
+    },
+    "kind": "policy",
+    "name": {
+      "pos": {
+        "col": 8,
+        "line": 23,
+      },
+      "text": "is_member",
+    },
+    "pos": {
+      "col": 1,
+      "line": 23,
+    },
+  },
+  {
+    "emits": [],
+    "errors": [
+      {
+        "pos": {
+          "col": 10,
+          "line": 29,
+        },
+        "text": "NotFound",
+      },
+      {
+        "pos": {
+          "col": 21,
+          "line": 29,
+        },
+        "text": "AlreadySent",
+      },
+    ],
+    "input": [
+      {
+        "name": {
+          "pos": {
+            "col": 11,
+            "line": 27,
+          },
+          "text": "id",
+        },
+        "type": {
+          "arg": {
+            "arg": null,
+            "kind": "ref",
+            "name": "Invoice",
+            "pos": {
+              "col": 18,
+              "line": 27,
+            },
+          },
+          "kind": "ref",
+          "name": "Id",
+          "pos": {
+            "col": 15,
+            "line": 27,
+          },
+        },
+      },
+    ],
+    "kind": "endpoint",
+    "method": "POST",
+    "name": {
+      "pos": {
+        "col": 10,
+        "line": 25,
+      },
+      "text": "send_invoice",
+    },
+    "output": {
+      "arg": null,
+      "kind": "ref",
+      "name": "Invoice",
+      "pos": {
+        "col": 10,
+        "line": 28,
+      },
+    },
+    "path": {
+      "params": [
+        {
+          "pos": {
+            "col": 38,
+            "line": 25,
+          },
+          "text": "id",
+        },
+      ],
+      "pos": {
+        "col": 28,
+        "line": 25,
+      },
+      "text": "/invoices/:id/send",
+    },
+    "policy": {
+      "pos": {
+        "col": 10,
+        "line": 26,
+      },
+      "text": "can_manage_invoices",
+    },
+    "pos": {
+      "col": 1,
+      "line": 25,
+    },
+    "public": null,
+    "uses": [
+      {
+        "pos": {
+          "col": 8,
+          "line": 30,
+        },
+        "text": "db",
+      },
+      {
+        "pos": {
+          "col": 12,
+          "line": 30,
+        },
+        "text": "email",
+      },
+    ],
+  },
+  {
+    "emits": [],
+    "errors": [],
+    "input": null,
+    "kind": "endpoint",
+    "method": "GET",
+    "name": {
+      "pos": {
+        "col": 10,
+        "line": 32,
+      },
+      "text": "list_plans",
+    },
+    "output": {
+      "arg": {
+        "arg": null,
+        "kind": "ref",
+        "name": "Plan",
+        "pos": {
+          "col": 15,
+          "line": 34,
+        },
+      },
+      "kind": "ref",
+      "name": "List",
+      "pos": {
+        "col": 10,
+        "line": 34,
+      },
+    },
+    "path": {
+      "params": [],
+      "pos": {
+        "col": 25,
+        "line": 32,
+      },
+      "text": "/plans",
+    },
+    "policy": null,
+    "pos": {
+      "col": 1,
+      "line": 32,
+    },
+    "public": {
+      "col": 3,
+      "line": 33,
+    },
+    "uses": [
+      {
+        "pos": {
+          "col": 8,
+          "line": 35,
+        },
+        "text": "db",
+      },
+    ],
+  },
+  {
+    "emits": [
+      {
+        "pos": {
+          "col": 9,
+          "line": 43,
+        },
+        "text": "InvoicePaid",
+      },
+    ],
+    "errors": [
+      {
+        "pos": {
+          "col": 10,
+          "line": 41,
+        },
+        "text": "NotFound",
+      },
+    ],
+    "input": [
+      {
+        "name": {
+          "pos": {
+            "col": 11,
+            "line": 39,
+          },
+          "text": "id",
+        },
+        "type": {
+          "arg": {
+            "arg": null,
+            "kind": "ref",
+            "name": "Invoice",
+            "pos": {
+              "col": 18,
+              "line": 39,
+            },
+          },
+          "kind": "ref",
+          "name": "Id",
+          "pos": {
+            "col": 15,
+            "line": 39,
+          },
+        },
+      },
+    ],
+    "kind": "endpoint",
+    "method": "POST",
+    "name": {
+      "pos": {
+        "col": 10,
+        "line": 37,
+      },
+      "text": "mark_paid",
+    },
+    "output": {
+      "arg": null,
+      "kind": "ref",
+      "name": "Invoice",
+      "pos": {
+        "col": 10,
+        "line": 40,
+      },
+    },
+    "path": {
+      "params": [
+        {
+          "pos": {
+            "col": 35,
+            "line": 37,
+          },
+          "text": "id",
+        },
+      ],
+      "pos": {
+        "col": 25,
+        "line": 37,
+      },
+      "text": "/invoices/:id/paid",
+    },
+    "policy": {
+      "pos": {
+        "col": 10,
+        "line": 38,
+      },
+      "text": "can_manage_invoices",
+    },
+    "pos": {
+      "col": 1,
+      "line": 37,
+    },
+    "public": null,
+    "uses": [
+      {
+        "pos": {
+          "col": 8,
+          "line": 42,
+        },
+        "text": "db",
+      },
+    ],
+  },
+  {
+    "event": {
+      "pos": {
+        "col": 28,
+        "line": 45,
+      },
+      "text": "InvoicePaid",
+    },
+    "kind": "listener",
+    "name": {
+      "pos": {
+        "col": 10,
+        "line": 45,
+      },
+      "text": "notify_on_paid",
+    },
+    "pos": {
+      "col": 1,
+      "line": 45,
+    },
+    "uses": [
+      {
+        "pos": {
+          "col": 8,
+          "line": 46,
+        },
+        "text": "db",
+      },
+      {
+        "pos": {
+          "col": 12,
+          "line": 46,
+        },
+        "text": "email",
+      },
+    ],
+  },
+]
+`;

@@ -1,0 +1,28 @@
+policy can_edit_customers = user.role in [Owner, Admin]
+policy can_read_customers = user.role in [Owner, Admin, Member]
+
+endpoint create_customer POST /customers
+  policy can_edit_customers
+  input { name: String, email: Email }
+  output Customer
+  errors EmailTaken
+  uses db
+
+endpoint get_customer GET /customers/:id
+  policy can_read_customers
+  input { id: Id<Customer> }
+  output Customer
+  errors NotFound
+  uses db
+
+endpoint list_customers GET /customers
+  policy can_read_customers
+  input { limit: Option<Int>, offset: Option<Int> }
+  output List<Customer>
+  uses db
+
+endpoint import_customers POST /customers/import
+  policy can_edit_customers
+  input { emails: List<Email> }
+  output List<Customer>
+  uses db

@@ -1,0 +1,27 @@
+{
+  "files": {
+    "ananke/orders/MODULE.md": "sha256-6f518197a5b7bfb936c0ab6b8f412eb1c5e09d68a254b7c53d46390cb3e132b9",
+    "ananke/stock-keeping/MODULE.md": "sha256-98cf571053bce6c571cf63996ddb4b51a747df4b6369c4268b3ccb2c49fc6892",
+    "generated/client.ts": "sha256-88097a43e6e1b921ecf623ce31d87cd5989911ad9a609a97335f1dea825997ce",
+    "generated/context.ts": "sha256-cd89b3ab67982ee196733768b59b037987b7176383be68023e64f61ea3459365",
+    "generated/drizzle.config.ts": "sha256-91e9395b579724adef4554287de551f9a5ea28651b01ea6419225c3ccd1cbbe2",
+    "generated/events.ts": "sha256-c66587511592efead56700c719de4091365193967334615fec3c9f36cff36baf",
+    "generated/modules.ts": "sha256-e8ee5512febc748cedd10eecea53f87ad9ba635c051ef642adf04c7af6ab270a",
+    "generated/openapi.json": "sha256-f037f79916fbe785f3f15524aad7525135ec5ec2f053882e09e76b2d16798dac",
+    "generated/policies.ts": "sha256-467001c0d323482908a7e40bfca76ba23936ec85047193f5b378b08a607c2ff6",
+    "generated/routes.ts": "sha256-d9d6f3cf7beb8ff4d0e531e4556539dd3bdd89d133a49e23f9b37f434695a426",
+    "generated/schema.ts": "sha256-686d033fc3e6318425de7f82b67b1845669489ff992f7b0f83d47623bda57cc5",
+    "generated/testing.ts": "sha256-5c05ca1ad4015c886e3a247e3bde728068e19a3e48834147ee86210078ae4a6d",
+    "generated/tests/add_category.security.test.ts": "sha256-419b9454733e968373e0e3bfc6638d31edaed51eedc1e5c0bc7ba73666a4e122",
+    "generated/tests/count_orders.security.test.ts": "sha256-47221cfccce3636f301e83bedf600b5122d52ed93e18b05670ec087e17f248a7",
+    "generated/tests/get_order.security.test.ts": "sha256-6b1a8721188a3c97855e31293be78feeab17b7e1bc2a55dc04eda8ad48f4a4fa",
+    "generated/tests/list_categories.security.test.ts": "sha256-c31a2ec7e9f373a7f6ad4161746f8da0b02c83be107f0b43c073676023a17779",
+    "generated/tests/me.security.test.ts": "sha256-9f1a964b3751b50ed155f04c0dcc526b1080d16c4755b5153352f22c1e361316",
+    "generated/tests/on_order_closed.security.test.ts": "sha256-ec0b8f8ced1218a528420876333bb753b6f5caa8f90838bf49e111392d03cb29",
+    "generated/tests/on_ping.security.test.ts": "sha256-fbce8ec76fa1f3584ead8dfe0a109c1492e30b2ab498bc24336267aefd1ee9c1",
+    "generated/tests/ping.security.test.ts": "sha256-2fee0a63983be143e6f724032a42749a73ba4195417159251244f8f38be265f7",
+    "generated/tests/rename_tag.security.test.ts": "sha256-6cef1ba04d23e71b95c0cd450b80f76daacc68becddb5bdc928877322c778707",
+    "generated/tests/search_orders.security.test.ts": "sha256-6d4cf65698bae5e4b0e417c1da4ca95f6875b7eebffc3bd00d8c5445aeb92ca5",
+    "generated/types.ts": "sha256-e6b9848441f14eb9f25e8c2c2623f8528c4d915d21f0ae01c7a89a2164c00281"
+  }
+}

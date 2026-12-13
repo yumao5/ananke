@@ -1,0 +1,22 @@
+{
+  "files": {
+    "ananke/billing/MODULE.md": "sha256-f90e4c15d23e77357660028b145b0991835d8aed8735f934d95c45222225b0bf",
+    "ananke/customers/MODULE.md": "sha256-77e6ed9177d2914f477848cadc6db8bcab93d78d4b53c3c750f824954b0f3c21",
+    "ananke/notification/MODULE.md": "sha256-b419fbcc2ae195c915c5d1f7b091036329eb1c811c0ebd9a411a90a97825624c",
+    "generated/client.ts": "sha256-169266a1e9256bfc3e755f5e4a411deae6c2b2bf03e9d7e79c6d4be07c899167",
+    "generated/context.ts": "sha256-541ab07b9c2271bd5edc693445d9c3101e62598815c47d91fab993a8bccb1524",
+    "generated/drizzle.config.ts": "sha256-91e9395b579724adef4554287de551f9a5ea28651b01ea6419225c3ccd1cbbe2",
+    "generated/events.ts": "sha256-347fb48e101e1918b3c9fc214aeda701608f531f26c677e5d8b96cc107cfe42a",
+    "generated/modules.ts": "sha256-3479d7d43e6fdbc2d2acb7b1b9fa4b71c849a7613349f5598eedb9274d84f17a",
+    "generated/openapi.json": "sha256-dc415c53549f017ca378fa4ebf44cde8994a29341634c77e785dd59ddb7fbb38",
+    "generated/policies.ts": "sha256-d7148e0aa35f26079ced8ef4ea06cf15d4bddfc992ba140a7766977041822593",
+    "generated/routes.ts": "sha256-408c0e4511ef06221d569bb45c0c083c2bf1fe1f6b5caca953bef9c30d200f98",
+    "generated/schema.ts": "sha256-f2d24e80046de88bbc5d35c4e13cf0bc1c6b038d861f63664ad3eaf122db293f",
+    "generated/testing.ts": "sha256-1a1f9cfe2aad0441a31713f0b288dd334af3c99f057cbdeb6b7ae17400c87370",
+    "generated/tests/list_plans.security.test.ts": "sha256-1c10ea9415da97210cc9a778d2428fd8736bc22e825928219fa7484624f7ca4b",
+    "generated/tests/mark_paid.security.test.ts": "sha256-bbc37cf27bd0800453d26d838e5b03de4bba980ed6a5eb254036ee21c963b282",
+    "generated/tests/notify_on_paid.security.test.ts": "sha256-eb368b2842f20132ef0c1100549529090f20177cc044833f572f7c34184feabe",
+    "generated/tests/send_invoice.security.test.ts": "sha256-a626aa1d54c4705a16e15b8fa08e626e435e4663e67c79dbe60202ed6c65010b",
+    "generated/types.ts": "sha256-a6138b911fde8543da7d6fe4966a950eaf052569f0908d28447c298123362a1b"
+  }
+}

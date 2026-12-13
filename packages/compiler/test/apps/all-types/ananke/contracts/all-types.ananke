@@ -1,0 +1,38 @@
+// Every type, attribute and kind of reference an entity can have.
+roles { Owner Member }
+
+entity Category global {
+  code: String @unique
+  parent: Option<Id<Category>>
+}
+
+// Order and Shipment reference each other.
+entity Order tenant_scoped {
+  shipment: Option<Id<Shipment>>
+  category: Id<Category> @index
+  approved_by_id: Option<Id<User>>
+  replaces: Option<Id<Order>>
+  title: String @default("it's \"new\" \\ ok")
+  body: Text
+  quantity: Int @default(1)
+  weight: Decimal @default(0.50)
+  urgent: Bool @default(false)
+  due_at: Timestamp @default("2026-01-31T09:00:00+02:00")
+  day: Date @default("2026-01-31")
+  contact: Email
+  total: Money
+  details: Json
+  state: Open | Closed @default(Open)
+  previous_state: Option<Open | Closed> @index
+  tags: List<String>
+  fees: Option<List<Money>>
+}
+
+entity Shipment tenant_scoped {
+  order: Id<Order> @unique
+  a_field_name_that_is_so_long_that_the_name_of_its_index_would_be_cut_off_1: Int @index
+  a_field_name_that_is_so_long_that_the_name_of_its_index_would_be_cut_off_2: Int @index
+}
+
+event OrderClosed { order: Id<Order>, at: Option<Timestamp>, by: Id<User> }
+event Ping {}

@@ -1,0 +1,2 @@
+listener notify_on_paid on InvoicePaid
+  uses db, email

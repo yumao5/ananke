@@ -1,0 +1,50 @@
+{
+  "name": "@anankejs/compiler",
+  "version": "0.1.0-alpha.0",
+  "description": "anankec, the compiler of Ananke: a declaration language for multi-tenant SaaS backends",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "files": [
+    "dist",
+    "template",
+    "ANANKE.md",
+    "docs"
+  ],
+  "scripts": {
+    "prepack": "node ../../scripts/build-package.ts"
+  },
+  "bin": {
+    "anankec": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "typescript": "7.0.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@anankejs/runtime": "workspace:*",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.2",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "bin": {
+      "anankec": "./dist/cli.js"
+    }
+  }
+}

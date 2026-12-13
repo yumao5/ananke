@@ -1,0 +1,1 @@
+listener send_receipt on InvoicePaid uses db, email

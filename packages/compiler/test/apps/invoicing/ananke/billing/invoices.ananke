@@ -1,0 +1,22 @@
+policy can_manage_invoices = user.role in [Owner, Admin]
+policy is_member = user.role in [Owner, Admin, Member]
+
+endpoint send_invoice POST /invoices/:id/send
+  policy can_manage_invoices
+  input { id: Id<Invoice> }
+  output Invoice
+  errors NotFound | AlreadySent
+  uses db, email
+
+endpoint list_plans GET /plans
+  public
+  output List<Plan>
+  uses db
+
+endpoint mark_paid POST /invoices/:id/paid
+  policy can_manage_invoices
+  input { id: Id<Invoice> }
+  output Invoice
+  errors NotFound
+  uses db
+  emits InvoicePaid

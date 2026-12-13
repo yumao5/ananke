@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "packages/*/src",
+    "packages/*/test",
+    "evals/*.ts",
+    "scripts",
+    "evals/test",
+    "examples/*/src",
+    "examples/*/generated",
+    "vitest.config.ts"
+  ]
+}

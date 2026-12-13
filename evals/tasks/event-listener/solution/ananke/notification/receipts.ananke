@@ -1,0 +1,4 @@
+listener send_receipt on InvoicePaid uses db, email
+
+listener tell_accounting on InvoicePaid
+  uses db, email

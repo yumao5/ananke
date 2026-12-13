@@ -1,0 +1,21 @@
+// The full example from docs/spec.md, split over modules.
+roles { Owner Admin Member }
+
+entity Customer tenant_scoped {
+  name: String
+  email: Email @unique
+}
+
+entity Invoice tenant_scoped {
+  customer: Id<Customer> @index
+  amount: Money
+  status: Draft | Sent | Paid @default(Draft)
+  note: Option<Text>
+}
+
+entity Plan global {
+  code: String @unique
+  monthly_price: Money
+}
+
+event InvoicePaid { invoice: Id<Invoice>, amount: Money }

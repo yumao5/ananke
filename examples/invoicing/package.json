@@ -1,0 +1,28 @@
+{
+  "name": "invoicing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "anankec build",
+    "dev": "node src/main.ts",
+    "verify": "anankec check && tsc && vitest run"
+  },
+  "dependencies": {
+    "@anankejs/runtime": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@anankejs/compiler": "workspace:*",
+    "@types/node": "22.20.8",
+    "drizzle-kit": "0.31.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

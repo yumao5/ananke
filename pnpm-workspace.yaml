@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+  - examples/*
+# esbuild (used by drizzle-kit) works without its install script.
+allowBuilds:
+  esbuild: false
+minimumReleaseAgeExclude:
+  - hono@5.0.2
