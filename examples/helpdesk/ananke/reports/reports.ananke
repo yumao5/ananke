@@ -1,0 +1,7 @@
+policy sees_reports = user.role in [Owner, Admin]
+
+// For each project: { "project", "name", "open", "closed", "unassigned" }.
+endpoint ticket_report GET /reports/tickets
+  policy sees_reports
+  output List<Json>
+  uses db

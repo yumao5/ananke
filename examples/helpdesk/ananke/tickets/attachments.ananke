@@ -1,0 +1,21 @@
+// The content is base64 in JSON, up to 1 MB.
+endpoint add_attachment POST /tickets/:id/attachments
+  policy uses_tickets
+  input { id: Id<Ticket>, name: String, content_type: String, base64: Text }
+  output Attachment
+  errors NotFound | TicketIsClosed | InvalidFile | TooLarge
+  uses db, clock
+
+endpoint list_attachments GET /tickets/:id/attachments
+  policy uses_tickets
+  input { id: Id<Ticket>, limit: Option<Int>, offset: Option<Int> }
+  output List<Attachment>
+  errors NotFound
+  uses db
+
+endpoint get_attachment_content GET /attachments/:id/content
+  policy uses_tickets
+  input { id: Id<Attachment> }
+  output AttachmentContent
+  errors NotFound
+  uses db

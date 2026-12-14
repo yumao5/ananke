@@ -1,0 +1,101 @@
+// Owner and Admin manage the organization and see every ticket. An Agent sees the tickets of the
+// projects that they are a member of, and a Requester only their own. System runs the jobs.
+roles { Owner Admin Agent Requester System }
+
+// The built-in Tenant has no fields for an application. One row for each tenant: `key` is always
+// Main, and unique.
+entity Organization tenant_scoped {
+  key: Main | Other @unique
+  name: String
+}
+
+// The built-in User only has a role. `role` is a copy of it, so that lists can show it.
+entity Profile tenant_scoped {
+  person: Id<User> @unique
+  name: String
+  email: Email @unique
+  role: Owner | Admin | Agent | Requester
+}
+
+entity Project tenant_scoped {
+  name: String
+  key: String @unique
+}
+
+entity ProjectMember tenant_scoped {
+  project: Id<Project> @index
+  member: Id<User> @index
+  // "<project>:<member>", because @unique covers one field.
+  pair: String @unique
+}
+
+entity Ticket tenant_scoped {
+  project: Id<Project> @index
+  // The key of the project and a number: "WEB-12".
+  reference: String @unique
+  title: String
+  description: Text
+  priority: Low | Normal | High | Urgent @default(Normal)
+  status: Open | Closed @default(Open)
+  requester: Id<User> @index
+  assignee: Option<Id<User>> @index
+  last_activity_at: Timestamp @index
+  // When the team was last reminded of this ticket, since the last activity.
+  reminded_at: Option<Timestamp>
+  closed_at: Option<Timestamp>
+}
+
+// The last number in each project. Not on Project, which belongs to another module.
+entity TicketCounter tenant_scoped {
+  project: Id<Project> @unique
+  last: Int
+}
+
+// The search index: every word of the title and the description, once for each ticket.
+entity TicketWord tenant_scoped {
+  ticket: Id<Ticket> @index
+  word: String @index
+}
+
+entity Comment tenant_scoped {
+  ticket: Id<Ticket> @index
+  author: Id<User>
+  body: Text
+  // Internal comments are only for the team.
+  visibility: Public | Internal @default(Public)
+}
+
+entity Attachment tenant_scoped {
+  ticket: Id<Ticket> @index
+  uploaded_by: Id<User>
+  name: String
+  content_type: String
+  bytes: Int
+}
+
+// Apart from Attachment, because reading a row always reads all of its fields.
+entity AttachmentContent tenant_scoped {
+  attachment: Id<Attachment> @unique
+  base64: Text
+}
+
+// The audit history. Handlers only ever add to it.
+entity TicketChange tenant_scoped {
+  ticket: Id<Ticket> @index
+  actor: Id<User>
+  action: Created | Assigned | Commented | Attached | Closed | Reminded
+  detail: Option<Text>
+}
+
+entity Notification tenant_scoped {
+  recipient: Id<User> @index
+  ticket: Id<Ticket> @index
+  kind: Assigned | Commented | Closed | Stale
+  text: String
+  read_at: Option<Timestamp>
+}
+
+event TicketAssigned { ticket: Id<Ticket>, assignee: Id<User> }
+event CommentAdded { comment: Id<Comment> }
+event TicketClosed { ticket: Id<Ticket> }
+event TicketStale { ticket: Id<Ticket> }

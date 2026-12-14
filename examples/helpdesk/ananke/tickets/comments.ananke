@@ -1,0 +1,14 @@
+endpoint add_comment POST /tickets/:id/comments
+  policy uses_tickets
+  input { id: Id<Ticket>, body: Text, visibility: Option<Public | Internal> }
+  output Comment
+  errors NotFound | TicketIsClosed | InvalidText | InternalNotAllowed
+  uses db, clock
+  emits CommentAdded
+
+endpoint list_comments GET /tickets/:id/comments
+  policy uses_tickets
+  input { id: Id<Ticket>, limit: Option<Int>, offset: Option<Int> }
+  output List<Comment>
+  errors NotFound
+  uses db

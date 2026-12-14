@@ -1,0 +1,15 @@
+modules:
+  organization:
+    owns: [Organization, Profile, User]
+  projects:
+    owns: [Project, ProjectMember]
+  tickets:
+    owns: [Ticket, TicketCounter, TicketWord, Comment, Attachment, AttachmentContent, TicketChange]
+    consumes: [Project, ProjectMember]
+    publishes: [TicketAssigned, CommentAdded, TicketClosed, TicketStale]
+  notifications:
+    owns: [Notification]
+    consumes: [Ticket, Comment, Project, ProjectMember, Profile]
+    subscribes: [TicketAssigned, CommentAdded, TicketClosed, TicketStale]
+  reports:
+    consumes: [Ticket, Project]

@@ -185,15 +185,49 @@ importers:
 
   .:
     devDependencies:
-      '@biomejs/biome':
-        specifier: 2.6.10
-        version: 2.6.10
       '@anankejs/compiler':
         specifier: workspace:*
         version: link:packages/compiler
+      '@biomejs/biome':
+        specifier: 2.6.10
+        version: 2.6.10
       '@types/node':
         specifier: 22.20.8
         version: 22.20.8
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.8)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15))
+
+  examples/helpdesk:
+    dependencies:
+      '@anankejs/runtime':
+        specifier: 0.1.0-alpha.0
+        version: 0.1.0-alpha.0(@electric-sql/pglite@0.6.3)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3))(hono@5.0.2)(zod@4.6.7)
+      drizzle-orm:
+        specifier: 0.45.4
+        version: 0.45.4(@electric-sql/pglite@0.6.3)
+      hono:
+        specifier: 5.0.2
+        version: 5.0.2
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@anankejs/compiler':
+        specifier: 0.1.0-alpha.0
+        version: 0.1.0-alpha.0
+      '@electric-sql/pglite':
+        specifier: 0.6.3
+        version: 0.6.3
+      '@types/node':
+        specifier: 22.20.8
+        version: 22.20.8
+      drizzle-kit:
+        specifier: 0.31.11
+        version: 0.31.11
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -216,12 +250,12 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@electric-sql/pglite':
-        specifier: 0.6.3
-        version: 0.6.3
       '@anankejs/compiler':
         specifier: workspace:*
         version: link:../../packages/compiler
+      '@electric-sql/pglite':
+        specifier: 0.6.3
+        version: 0.6.3
       '@types/node':
         specifier: 22.20.8
         version: 22.20.8
@@ -241,12 +275,12 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
     devDependencies:
-      '@electric-sql/pglite':
-        specifier: 0.6.3
-        version: 0.6.3
       '@anankejs/runtime':
         specifier: workspace:*
         version: link:../runtime
+      '@electric-sql/pglite':
+        specifier: 0.6.3
+        version: 0.6.3
       drizzle-kit:
         specifier: 0.31.11
         version: 0.31.11
@@ -286,6 +320,26 @@ importers:
         version: 4.6.7
 
 packages:
+
+  '@anankejs/compiler@0.1.0-alpha.0':
+    resolution: {integrity: sha512-v/3mjmJrdT59r7e1jbq1oXxjMsTjFCDWy9PjVQH792ol1ZsEQemlld9TsijIzHuM6fandqr+cimpZEpcuDt67w==}
+    engines: {node: '>=22.18'}
+    hasBin: true
+
+  '@anankejs/runtime@0.1.0-alpha.0':
+    resolution: {integrity: sha512-AbO4kjQqc88tSIlT8L5Ro0J9oyKVBe8Bd9xWwW4IOPZbUMHXJSbum0BKfpMD4r053FUw1ggQ1zl9Rg6w8TFmTQ==}
+    engines: {node: '>=22.18'}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.3
+      drizzle-kit: 0.31.11
+      drizzle-orm: 0.45.4
+      hono: 5.0.2
+      zod: 4.6.7
+    peerDependenciesMeta:
+      '@electric-sql/pglite':
+        optional: true
+      drizzle-kit:
+        optional: true
 
   '@biomejs/biome@2.6.10':
     resolution: {integrity: sha512-cpdkEmVimYKUOu9GtaDQs7HEPLknqyfBzlBONfkI05VGR7WkL0kTdQ9Fy/dl7S7Do8KDE3dxO7BJx4teWQRwoQ==}
@@ -1483,6 +1537,20 @@ packages:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
+
+  '@anankejs/compiler@0.1.0-alpha.0':
+    dependencies:
+      typescript: 7.0.2
+
+  '@anankejs/runtime@0.1.0-alpha.0(@electric-sql/pglite@0.6.3)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3))(hono@5.0.2)(zod@4.6.7)':
+    dependencies:
+      drizzle-orm: 0.45.4(@electric-sql/pglite@0.6.3)
+      hono: 5.0.2
+      jose: 6.3.1
+      zod: 4.6.7
+    optionalDependencies:
+      '@electric-sql/pglite': 0.6.3
+      drizzle-kit: 0.31.11
 
   '@biomejs/biome@2.6.10':
     optionalDependencies:
