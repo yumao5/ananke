@@ -516,7 +516,13 @@ class Parser {
         this.next();
         attributes.push({ kind: name.text, pos });
         if (this.at("(")) {
-          this.report(`no arguments after \`@${name.text}\``, `Write \`@${name.text}\``);
+          const isCombination = name.text === "unique" && this.peek(1).kind === "ident";
+          this.report(
+            `no arguments after \`@${name.text}\``,
+            isCombination
+              ? "Write `@unique` if each value may exist once; it only covers one field. For a combination, add a `String` field that holds all the values, and make that one `@unique`"
+              : `Write \`@${name.text}\``,
+          );
           this.skipArguments();
         }
       } else if (name.text === "default") {
@@ -694,10 +700,17 @@ class Parser {
     }
     const renamed = /^[A-Z]/.test(example)
       ? `${token.text.replace(/(^|_)([a-z])/g, (_, __, letter: string) => letter.toUpperCase())}Value`
-      : `${token.text}_value`;
+      : `${token.text}${this.isReferenceNext() ? "_id" : "_value"}`;
     this.report(`${what}, not a reserved word`, `Rename it, for example to \`${renamed}\``);
     this.next();
     return { text: token.text, pos: token.pos };
+  }
+
+  /** Whether the current token is the name of a field of type `Id<E>` or `Option<Id<E>>`. */
+  private isReferenceNext(): boolean {
+    if (this.peek(1).text !== ":") return false;
+    const isOptional = this.peek(2).text === "Option" && this.peek(3).text === "<";
+    return this.peek(isOptional ? 4 : 2).text === "Id";
   }
 
   // --- Token helpers ---

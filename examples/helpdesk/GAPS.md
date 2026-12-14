@@ -52,7 +52,7 @@ PostgreSQL takes at most 65,535 parameters, and the runtime uses one for each va
 
 **Impact.** A list of ids is the only way to combine two tables, so this is not far-fetched. The first version of the search failed like this as soon as one word was in 70,000 tickets, although the caller only asked for 20 results. No test with normal data finds it.
 
-**Workaround.** `search_tickets` gives up with `TooManyMatches` when every word is in more than 10,000 tickets. In the runtime, `= any($1)` with one array as a single parameter would avoid the limit.
+**Workaround.** `search_tickets` gives up with `TooManyMatches` when every word is in more than 10,000 tickets. Fixed in `0.1.0-alpha.1`, which passes the list as a single parameter. A long list is still slow, so a limit remains useful.
 
 ## Text search
 
@@ -155,7 +155,7 @@ The manual says where functions without side effects belong, but not where to pu
 
 ## Misleading fixes
 
-Every `Fix:` should work when applied as it is. Two did not help:
+Every `Fix:` should work when applied as it is. Two did not help, and are better in `0.1.0-alpha.1`:
 
 - `@unique(project, member)`: "Write `@unique`". That compiles, and means something else: an agent could then be in one project only
 - A field named `user`: "Rename it, for example to `user_value`". `user_id` or `member` would be a name that someone would choose

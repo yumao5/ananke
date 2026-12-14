@@ -13,7 +13,6 @@ import {
   getTableName,
   gt,
   gte,
-  inArray,
   isNull,
   lt,
   lte,
@@ -242,11 +241,20 @@ const COMPARISONS: ReadonlyMap<string, (column: Column, value: unknown) => SQL> 
   ],
 ]);
 
+/**
+ * The whole list is one parameter. `in` has one for each value, and PostgreSQL refuses a statement
+ * with more than 65,535.
+ */
+function listSql(column: Column, values: readonly unknown[]): SQL {
+  const encoded = values.map((value) => column.mapToDriverValue(value));
+  return sql`${column} = any(${sql.param(encoded)})`;
+}
+
 function filterSql(column: Column, filter: unknown): SQL | undefined {
   // Dropping the condition instead would return rows the caller did not ask for.
   if (filter === undefined) throw new TypeError(`The condition on "${column.name}" is undefined`);
   if (filter === null) return isNull(column);
-  if (Array.isArray(filter)) return filter.length === 0 ? sql`false` : inArray(column, filter);
+  if (Array.isArray(filter)) return listSql(column, filter);
   if (typeof filter !== "object") return eq(column, filter);
   const comparisons = Object.entries(filter);
   if (comparisons.length === 0) throw new TypeError(`The condition on "${column.name}" is empty`);
