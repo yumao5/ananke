@@ -1,6 +1,6 @@
 {
   "name": "@anankejs/compiler",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-alpha.1",
   "description": "anankec, the compiler of Ananke: a declaration language for multi-tenant SaaS backends",
   "license": "MIT",
   "homepage": "https://github.com/yumao5/ananke#readme",

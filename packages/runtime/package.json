@@ -1,6 +1,6 @@
 {
   "name": "@anankejs/runtime",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-alpha.1",
   "description": "Runtime library for the code that anankec generates",
   "license": "MIT",
   "homepage": "https://github.com/yumao5/ananke#readme",

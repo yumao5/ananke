@@ -1,6 +1,6 @@
 # ANANKE.md: manual for coding agents
 
-For anankec 0.1.0-alpha.0. `anankec docs --agent` prints this file. Run `anankec` as `pnpm exec anankec`, in the project root.
+For anankec 0.1.0-alpha.1. `anankec docs --agent` prints this file. Run `anankec` as `pnpm exec anankec`, in the project root.
 
 Ananke declares the API of a multi-tenant SaaS backend: data, permissions, endpoints and events. `anankec` checks the declarations and generates the database schema, routes, types, a client and security tests. You write the business logic as TypeScript handlers. A tenant is one customer organization; its data is never visible to another one, and Ananke takes care of that.
 

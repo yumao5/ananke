@@ -18,4 +18,4 @@ export type {
   WriteTable,
 } from "./scoped-db.ts";
 export type { Clock, EmailMessage, EmailSender, HttpClient, Services } from "./services.ts";
-export const RUNTIME_VERSION = "0.1.0-alpha.0";
+export const RUNTIME_VERSION = "0.1.0-alpha.1";

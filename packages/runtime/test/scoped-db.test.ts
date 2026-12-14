@@ -1,6 +1,8 @@
 import { beforeAll, describe, expect, expectTypeOf, test } from "vitest";
+import * as all from "../../compiler/test/apps/all-types/generated/schema.ts";
 import { AnankeError, err, ok, type ScopedDb, type WriteTable } from "../src/index.ts";
 import { createEventBus, readOnly, runInScope } from "../src/server.ts";
+import { createTestDatabase } from "../src/testing.ts";
 import {
   amount,
   createTestApp,
@@ -156,6 +158,60 @@ describe("queries", () => {
       app.run(tenant.actor, async ({ db }) => (await db.invoices.select({ where })).length);
     expect([await count({ note: null }), await count({ note: { not: null } })]).toEqual([1, 0]);
     expect([await count({ note: "x" }), await count({ note: { not: "x" } })]).toEqual([0, 1]);
+  });
+
+  test("a list of values matches whatever the type of the field", async () => {
+    const database = await createTestDatabase(all);
+    const [tenant] = await database.insert(all.tenants).values({}).returning();
+    const actor = { tenantId: tenant?.id ?? "", actorId: tenant?.id ?? "" };
+    const { orders, categories } = all;
+    const options = { database, tables: { orders, categories }, actor, bus: createEventBus() };
+    await runInScope(options, async ({ db }) => {
+      const { id: category } = await db.categories.insert({ code: "A" });
+      const common = { category, contact: "a@example.com", total: amount, details: {}, tags: [] };
+      const order = await db.orders.insert({
+        ...common,
+        title: `"quoted", {a} \\ 'NULL'`,
+        body: "",
+        quantity: 7,
+        weight: "12.50",
+        urgent: true,
+        due_at: "2026-02-03T04:05:06.789Z",
+        day: "2026-02-03",
+        previous_state: "Closed",
+      });
+      await db.orders.insert({ ...common, title: "NULL", body: "other", quantity: 1 });
+      const other = crypto.randomUUID();
+      const { id, title, quantity, weight, urgent, due_at, day, previous_state } = order;
+      for (const where of [
+        { id: [id, other] },
+        { title: [title, "b,c"] },
+        { body: ["", "null"] },
+        { quantity: [quantity, 8] },
+        { weight: [weight, "99.9"] },
+        { urgent: [urgent] },
+        { due_at: [due_at, "2000-01-01T00:00:00+02:00"] },
+        { day: [day, "2000-01-01"] },
+        { previous_state: [previous_state ?? "Open", "Open" as const] },
+      ]) {
+        const found = await db.orders.select({ where });
+        expect([where, found.map((row) => row.id)]).toEqual([where, [id]]);
+      }
+      expect(await db.orders.select({ where: { category: [category] } })).toHaveLength(2);
+    });
+  });
+
+  test("a list can have more values than a statement can have parameters", async () => {
+    const { tenantId, actor, invoice } = await app.createTenant();
+    const before = await app.snapshot(b.tenantId);
+    const id: string[] = Array.from({ length: 70_000 }, () => crypto.randomUUID());
+    id.push(invoice.id, b.invoice.id);
+    const found = await app.run(actor, ({ db }) => db.invoices.select({ where: { id } }));
+    expect(found).toMatchObject([{ id: invoice.id, tenant_id: tenantId }]);
+    const changed = await app.run(actor, ({ db }) => db.invoices.update({ id }, { note: "x" }));
+    expect(changed).toHaveLength(1);
+    expect(await app.run(actor, ({ db }) => db.invoices.delete({ id }))).toHaveLength(1);
+    expect(await app.snapshot(b.tenantId)).toEqual(before);
   });
 
   test("update can check and change in one step", async () => {
