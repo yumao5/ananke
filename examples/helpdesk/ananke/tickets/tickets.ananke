@@ -1,0 +1,66 @@
+// Which tickets a person sees also depends on the ticket: see src/lib/access.ts.
+policy uses_tickets = user.role in [Owner, Admin, Agent, Requester]
+policy handles_tickets = user.role in [Owner, Admin, Agent]
+
+endpoint create_ticket POST /tickets
+  policy uses_tickets
+  input {
+    project: Id<Project>,
+    title: String,
+    description: Text,
+    priority: Option<Low | Normal | High | Urgent>
+  }
+  output Ticket
+  errors NotFound | InvalidText
+  uses db, clock
+
+endpoint list_tickets GET /tickets
+  policy uses_tickets
+  input {
+    project: Option<Id<Project>>,
+    status: Option<Open | Closed>,
+    assignee: Option<Id<User>>,
+    limit: Option<Int>,
+    offset: Option<Int>
+  }
+  output List<Ticket>
+  uses db
+
+// Tickets that have every word of the query in their title or description.
+endpoint search_tickets GET /tickets/search
+  policy uses_tickets
+  input { query: String, limit: Option<Int>, offset: Option<Int> }
+  output List<Ticket>
+  errors TooManyMatches
+  uses db
+
+endpoint get_ticket GET /tickets/:id
+  policy uses_tickets
+  input { id: Id<Ticket> }
+  output Ticket
+  errors NotFound
+  uses db
+
+// Without an assignee, nobody has the ticket any more.
+endpoint assign_ticket POST /tickets/:id/assign
+  policy handles_tickets
+  input { id: Id<Ticket>, assignee: Option<Id<User>> }
+  output Ticket
+  errors NotFound | NotOnProject | TicketIsClosed
+  uses db, clock
+  emits TicketAssigned
+
+endpoint close_ticket POST /tickets/:id/close
+  policy uses_tickets
+  input { id: Id<Ticket> }
+  output Ticket
+  errors NotFound | TicketIsClosed
+  uses db, clock
+  emits TicketClosed
+
+endpoint list_ticket_changes GET /tickets/:id/changes
+  policy handles_tickets
+  input { id: Id<Ticket>, limit: Option<Int>, offset: Option<Int> }
+  output List<TicketChange>
+  errors NotFound
+  uses db

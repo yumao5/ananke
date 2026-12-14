@@ -1,0 +1,38 @@
+policy is_person = user.role in [Owner, Admin, Agent, Requester]
+policy is_owner = user.role == Owner
+policy manages_users = user.role in [Owner, Admin]
+policy sees_users = user.role in [Owner, Admin, Agent]
+
+endpoint get_organization GET /organization
+  policy is_person
+  output Organization
+  errors NotFound
+  uses db
+
+// Also creates it the first time.
+endpoint set_organization PUT /organization
+  policy is_owner
+  input { name: String }
+  output Organization
+  uses db
+
+endpoint list_users GET /users
+  policy sees_users
+  input { limit: Option<Int>, offset: Option<Int> }
+  output List<Profile>
+  uses db
+
+// Only an Owner can add an Owner or an Admin.
+endpoint add_user POST /users
+  policy manages_users
+  input { name: String, email: Email, role: Owner | Admin | Agent | Requester }
+  output Profile
+  errors EmailTaken | RoleNotAllowed
+  uses db
+
+endpoint change_role POST /users/:id/role
+  policy is_owner
+  input { id: Id<User>, role: Owner | Admin | Agent | Requester }
+  output Profile
+  errors NotFound | LastOwner
+  uses db

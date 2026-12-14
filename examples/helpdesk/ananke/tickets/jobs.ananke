@@ -1,0 +1,9 @@
+policy runs_jobs = user.role == System
+
+// Reminds the team of open tickets without activity for two days, and returns how many there were.
+// Nothing in Ananke runs this on a schedule: src/jobs/scheduler.ts does, for each tenant.
+endpoint remind_stale_tickets POST /jobs/stale-tickets
+  policy runs_jobs
+  output Int
+  uses db, clock
+  emits TicketStale

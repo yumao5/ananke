@@ -6,3 +6,5 @@ allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
   - hono@5.0.2
+  - "@anankejs/compiler@0.1.0-alpha.0"
+  - "@anankejs/runtime@0.1.0-alpha.0"

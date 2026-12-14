@@ -1,0 +1,27 @@
+policy has_notifications = user.role in [Owner, Admin, Agent, Requester]
+
+// Everyone only sees their own.
+endpoint list_notifications GET /notifications
+  policy has_notifications
+  input { unread: Option<Bool>, limit: Option<Int>, offset: Option<Int> }
+  output List<Notification>
+  uses db
+
+endpoint read_notification POST /notifications/:id/read
+  policy has_notifications
+  input { id: Id<Notification> }
+  output Notification
+  errors NotFound
+  uses db, clock
+
+listener notify_assignee on TicketAssigned
+  uses db, email
+
+listener notify_about_comment on CommentAdded
+  uses db
+
+listener notify_requester on TicketClosed
+  uses db, email
+
+listener notify_team on TicketStale
+  uses db

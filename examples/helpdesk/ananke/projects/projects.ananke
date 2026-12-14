@@ -1,0 +1,29 @@
+policy manages_projects = user.role in [Owner, Admin]
+policy uses_projects = user.role in [Owner, Admin, Agent, Requester]
+
+endpoint create_project POST /projects
+  policy manages_projects
+  input { name: String, key: String }
+  output Project
+  errors InvalidKey | KeyTaken
+  uses db
+
+endpoint list_projects GET /projects
+  policy uses_projects
+  input { limit: Option<Int>, offset: Option<Int> }
+  output List<Project>
+  uses db
+
+endpoint add_project_member POST /projects/:id/members
+  policy manages_projects
+  input { id: Id<Project>, member: Id<User> }
+  output ProjectMember
+  errors NotFound | NotAnAgent | AlreadyMember
+  uses db
+
+endpoint remove_project_member DELETE /projects/:id/members/:member
+  policy manages_projects
+  input { id: Id<Project>, member: Id<User> }
+  output ProjectMember
+  errors NotFound
+  uses db

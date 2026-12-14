@@ -149,8 +149,10 @@ Works today:
 
 Planned:
 
-- A larger trial application, and a comparison of agents with and without Ananke
+- A comparison of agents with and without Ananke
 - Tests against a real PostgreSQL server, sign-in for production, and events that survive a restart
+
+The [help desk](examples/helpdesk), a larger example, lists [what it had to work around](examples/helpdesk/GAPS.md), such as search, files and scheduled jobs.
 
 Some things stay with your application, such as who the caller is, which rows a role may see, and what happens when an email fails halfway. The [language spec](docs/spec.md) lists them, and the limits of events. The compiler is not a sandbox: do not run handlers from people you do not trust.
 
@@ -169,6 +171,7 @@ The packages run straight from their TypeScript source here. They are only built
 packages/compiler   anankec: parser, checks and code generation
 packages/runtime    library for the generated code: tenant-scoped database, events, auth
 examples/           invoicing: customers, invoices, payments and receipts in three modules
+                    helpdesk: tickets, files, search and notifications, with the released packages
 docs/               language spec, error codes and recipes
 evals/              tasks that test how well coding agents work with Ananke
 ```
